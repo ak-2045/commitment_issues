@@ -121,29 +121,29 @@ Here is the roll call of technologies powering this platform, along with explana
 ## Technical Details: What Does What
 
 ### Entrypoint and Routing
-* The [app.py](file:///d:/Placement Prep/SQL/project/commitment_issues/app.py) file is the coordinator. It manages the session states, sets up the page layout, and loads the user interface components. It routes the application screens based on the segmented control menu.
+* The [`app.py`](app.py) file is the coordinator. It manages the session states, sets up the page layout, and loads the user interface components. It routes the application screens based on the segmented control menu.
 
 ### Views
-* The [views/overview.py](file:///d:/Placement Prep/SQL/project/commitment_issues/views/overview.py) file acts as the executive summary. It presents the main scorecards and handles report generation.
-* The [views/repositories.py](file:///d:/Placement Prep/SQL/project/commitment_issues/views/repositories.py) file handles the sorting, filtering, and analysis of repositories.
-* The [views/contributions.py](file:///d:/Placement Prep/SQL/project/commitment_issues/views/contributions.py) file presents work-hour distributions and commit timelines.
-* The [views/productivity.py](file:///d:/Placement Prep/SQL/project/commitment_issues/views/productivity.py) file tracks developer pace, velocity, and calculates burnout indices.
-* The [views/collaboration.py](file:///d:/Placement Prep/SQL/project/commitment_issues/views/collaboration.py) file measures how developers interact with their teammates using issue response rates.
-* The [views/health.py](file:///d:/Placement Prep/SQL/project/commitment_issues/views/health.py) file estimates the age, stability, and update frequencies of codebases.
-* The [views/predictions.py](file:///d:/Placement Prep/SQL/project/commitment_issues/views/predictions.py) file displays machine learning forecasts.
-* The [views/insights.py](file:///d:/Placement Prep/SQL/project/commitment_issues/views/insights.py) file translates hard metrics into humorous, human-readable developer profiles.
-* The [views/open_source.py](file:///d:/Placement Prep/SQL/project/commitment_issues/views/open_source.py) file suggests relevant open source repositories based on the user's favorite language.
+* The [`views/overview.py`](views/overview.py) file acts as the executive summary. It presents the main scorecards and handles report generation.
+* The [`views/repositories.py`](views/repositories.py) file handles the sorting, filtering, and analysis of repositories.
+* The [`views/contributions.py`](views/contributions.py) file presents work-hour distributions and commit timelines.
+* The [`views/productivity.py`](views/productivity.py) file tracks developer pace, velocity, and calculates burnout indices.
+* The [`views/collaboration.py`](views/collaboration.py) file measures how developers interact with their teammates using issue response rates.
+* The [`views/health.py`](views/health.py) file estimates the age, stability, and update frequencies of codebases.
+* The [`views/predictions.py`](views/predictions.py) file displays machine learning forecasts.
+* The [`views/insights.py`](views/insights.py) file translates hard metrics into humorous, human-readable developer profiles.
+* The [`views/open_source.py`](views/open_source.py) file suggests relevant open source repositories based on the user's favorite language.
 
 ### Services and Core Analytics
-* The [services/github_service.py](file:///d:/Placement Prep/SQL/project/commitment_issues/services/github_service.py) file is our pipeline to the GitHub GraphQL API. It queries all repositories and contribution details.
-* The [services/db_service.py](file:///d:/Placement Prep/SQL/project/commitment_issues/services/db_service.py) file handles caching. By saving fetched profiles, it protects users from hitting GitHub's API rate limits.
-* The [services/recommender.py](file:///d:/Placement Prep/SQL/project/commitment_issues/services/recommender.py) file builds a graph of repository topics to deliver tailored recommendations.
-* The [analytics/metrics.py](file:///d:/Placement Prep/SQL/project/commitment_issues/analytics/metrics.py) file contains the logic for calculate_developer_metrics. It calculates work style indicators and burnout metrics.
-* The [analytics/forecasting.py](file:///d:/Placement Prep/SQL/project/commitment_issues/analytics/forecasting.py) file trains linear and ridge regression models to forecast contribution frequencies.
+* The [`services/github_service.py`](services/github_service.py) file is our pipeline to the GitHub GraphQL API. It queries all repositories and contribution details.
+* The [`services/db_service.py`](services/db_service.py) file handles caching. By saving fetched profiles, it protects users from hitting GitHub's API rate limits.
+* The [`services/recommender.py`](services/recommender.py) file builds a graph of repository topics to deliver tailored recommendations.
+* The [`analytics/metrics.py`](analytics/metrics.py) file contains the logic for `calculate_developer_metrics`. It calculates work style indicators and burnout metrics.
+* The [`analytics/forecasting.py`](analytics/forecasting.py) file trains linear and ridge regression models to forecast contribution frequencies.
 
 ### Design System and Styling
-* The [visualizations/theme.py](file:///d:/Placement Prep/SQL/project/commitment_issues/visualizations/theme.py) file injects custom CSS rules into Streamlit. It defines the green glow effects, font pairings, and custom animations.
-* The [visualizations/charts.py](file:///d:/Placement Prep/SQL/project/commitment_issues/visualizations/charts.py) file handles the creation of all interactive Plotly charts.
+* The [`visualizations/theme.py`](visualizations/theme.py) file injects custom CSS rules into Streamlit. It defines the green glow effects, font pairings, and custom animations.
+* The [`visualizations/charts.py`](visualizations/charts.py) file handles the creation of all interactive Plotly charts.
 
 ---
 
