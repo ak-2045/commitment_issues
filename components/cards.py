@@ -1,0 +1,38 @@
+# pyrefly: ignore [missing-import]
+import streamlit as st
+
+SVG_ICONS = {
+    'zap': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    'calendar': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+    'code': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+    'flame': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flame"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+    'git-commit': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-git-commit"><circle cx="12" cy="12" r="4"/><line x1="1.05" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="22.95" y2="12"/></svg>',
+    'git-pull-request': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-git-pull-request"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>',
+    'alert-circle': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-alert-circle"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+    'info': '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',
+    'building': '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="9" y1="22" x2="9" y2="16"/><line x1="15" y1="22" x2="15" y2="16"/><line x1="9" y1="16" x2="15" y2="16"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M8 10h.01"/><path d="M16 10h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/></svg>',
+    'map-pin': '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>'
+}
+
+def render_section_header(title, help_text):
+    info_svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info" style="cursor:help;"><title>{help_text}</title><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>'
+    st.markdown(f'<div style="display: flex; align-items: center; gap: 8px; margin-top: 20px; margin-bottom: 10px;"><h3 style="margin: 0; font-size: 20px; font-weight: 600; display: inline-block;">{title}</h3><span title="{help_text}" style="display: inline-flex; align-items: center; cursor: help;">{info_svg}</span></div>', unsafe_allow_html=True)
+
+def render_metric_card(label, value, icon, help_text=None):
+    tooltip_html = ""
+    if help_text:
+        info_svg = SVG_ICONS.get('info', '')
+        info_svg_with_title = info_svg.replace('viewBox="0 0 24 24"', f'viewBox="0 0 24 24"><title>{help_text}</title>')
+        tooltip_html = f'<div style="position: absolute; top: 8px; right: 8px; color: #94a3b8; cursor: help;" title="{help_text}">{info_svg_with_title}</div>'
+    icon_svg = SVG_ICONS.get(icon, '')
+    html = f'<div class="metric-card" style="margin-bottom: 12px; position: relative;"><div class="metric-icon-box">{icon_svg}</div><div><div class="metric-lbl">{label}</div><div class="metric-val">{value}</div></div>{tooltip_html}</div>'
+    st.markdown(html, unsafe_allow_html=True)
+
+def render_developer_banner(user, metrics):
+    bio = user.bio if user.bio else "This developer hasn't set a bio yet."
+    company_svg = SVG_ICONS.get('building', '')
+    location_svg = SVG_ICONS.get('map-pin', '')
+    company = f'<span style="color: #94a3b8; display: inline-flex; align-items: center; gap: 4px;">{company_svg} {user.company}</span>' if user.company else ''
+    location = f'<span style="color: #94a3b8; margin-left: 15px; display: inline-flex; align-items: center; gap: 4px;">{location_svg} {user.location}</span>' if user.location else ''
+    html = f'<div class="glass-card" style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap;"><img src="{user.avatar_url}" style="width: 100px; height: 100px; border-radius: 50%; border: 3px solid #10b981; box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);" /><div style="flex: 1; min-width: 250px;"><div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;"><h1 style="margin: 0; font-size: 28px; font-weight: 700;">{user.name or user.username}</h1><span style="background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; color: #f8fafc; padding: 4px 10px; border-radius: 20px; font-size: 13px; font-weight: 600;">@{user.username}</span><span style="background: rgba(0, 255, 135, 0.15); border: 1px solid #00ff87; color: #f8fafc; padding: 4px 10px; border-radius: 20px; font-size: 13px; font-weight: 600;">{metrics["developer_rank"]}</span></div><p style="margin: 8px 0 12px 0; color: #cbd5e1; font-size: 15px; line-height: 1.5;">{bio}</p><div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px;">{company}{location}</div></div><div style="display: flex; gap: 20px; border-left: 1px solid rgba(16, 185, 129, 0.12); padding-left: 24px; min-width: 200px;"><div><div class="metric-lbl">Followers</div><div style="font-size: 22px; font-weight: 700; color: #10b981;">{user.followers}</div></div><div><div class="metric-lbl">Following</div><div style="font-size: 22px; font-weight: 700; color: #22c55e;">{user.following}</div></div><div><div class="metric-lbl">Stars</div><div style="font-size: 22px; font-weight: 700; color: #00ff87;">{metrics["total_stars"]}</div></div></div></div>'
+    st.markdown(html, unsafe_allow_html=True)

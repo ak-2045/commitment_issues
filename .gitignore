@@ -1,0 +1,23 @@
+# Private Reference Guide
+guide.md
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Databases
+*.db
+*.sqlite
+
+# Environment variables
+.env
+
+# Streamlit configurations (if custom, otherwise ignore runtime metadata)
+.streamlit/runtime/
+.streamlit/secret.toml
